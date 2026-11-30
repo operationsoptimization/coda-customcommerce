@@ -101,6 +101,7 @@
 	font-size: 14px;
 	line-height: 1.5;
 	color: rgb(0 0 0 / 0.55);
+	text-align: left;
 }
 /* Alignment classes from the Zendesk editor */
 .article-body .image-style-align-left {

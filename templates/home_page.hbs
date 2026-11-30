@@ -119,7 +119,7 @@
 				{{#is settings.homepage_variant 'search_only'}}
 				{{dc 'hc_-_support_hours_differ'}}
 				{{else}}
-				{{settings.support_hour}}
+				<span class="hc-support-hours" data-label="{{dc 'hc_-_support_hours_text'}}" data-day-from="{{settings.support_day_from}}" data-day-to="{{settings.support_day_to}}" data-time-from="{{settings.support_time_from}}" data-time-to="{{settings.support_time_to}}">{{settings.support_day_from}} – {{settings.support_day_to}}, {{settings.support_time_from}} – {{settings.support_time_to}}</span>
 				{{/is}}
 			</div>
 		</div>

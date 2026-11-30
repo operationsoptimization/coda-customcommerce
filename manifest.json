@@ -1,7 +1,7 @@
 {
 	"name": "Codashop Theme v2",
 	"author": "Operations Optimization",
-	"version": "1.3",
+	"version": "1.4",
 	"api_version": 3,
 	"default_locale": "en-us",
 	"settings": [
@@ -32,14 +32,95 @@
 					"type": "text",
 					"description": "codashop_link_description",
 					"label": "codashop_link_label",
-					"value": "https://store.fcm.ea.com/international"
+					"value": "https://codashop.com/en-my"
 				},
 				{
-					"identifier": "support_hour",
+					"identifier": "support_day_from",
+					"type": "list",
+					"description": "First support day of the week. Day names are translated automatically",
+					"label": "Support hours: first day",
+					"options": [
+						{
+							"label": "Monday",
+							"value": "Monday"
+						},
+						{
+							"label": "Tuesday",
+							"value": "Tuesday"
+						},
+						{
+							"label": "Wednesday",
+							"value": "Wednesday"
+						},
+						{
+							"label": "Thursday",
+							"value": "Thursday"
+						},
+						{
+							"label": "Friday",
+							"value": "Friday"
+						},
+						{
+							"label": "Saturday",
+							"value": "Saturday"
+						},
+						{
+							"label": "Sunday",
+							"value": "Sunday"
+						}
+					],
+					"value": "Monday"
+				},
+				{
+					"identifier": "support_day_to",
+					"type": "list",
+					"description": "Last support day of the week",
+					"label": "Support hours: last day",
+					"options": [
+						{
+							"label": "Monday",
+							"value": "Monday"
+						},
+						{
+							"label": "Tuesday",
+							"value": "Tuesday"
+						},
+						{
+							"label": "Wednesday",
+							"value": "Wednesday"
+						},
+						{
+							"label": "Thursday",
+							"value": "Thursday"
+						},
+						{
+							"label": "Friday",
+							"value": "Friday"
+						},
+						{
+							"label": "Saturday",
+							"value": "Saturday"
+						},
+						{
+							"label": "Sunday",
+							"value": "Sunday"
+						}
+					],
+					"value": "Friday"
+				},
+				{
+					"identifier": "support_time_from",
 					"type": "text",
-					"description": "Enter the support hour text",
-					"label": "Support hour text",
-					"value": "Support Hours: Monday to Sunday, 10:00 AM to 5:00 PM (local time)"
+					"description": "Opening time in 24-hour HH:MM, e.g. 10:00. Shown in each visitor's language format",
+					"label": "Support hours: opening time",
+					"value": "10:00"
+				},
+				{
+					"identifier": "support_time_to",
+					"type": "text",
+					"description": "Closing time in 24-hour HH:MM, e.g. 17:00",
+					"label": "Support hours: closing time",
+					"value": "17:00"
 				},
 				{
 					"identifier": "hc_label",
@@ -511,21 +592,21 @@
 					"type": "text",
 					"description": "terms_link_description",
 					"label": "terms_link_label",
-					"value": "https://codashop.com/"
+					"value": "https://coda.co/coda-webstite-terms-conditions"
 				},
 				{
 					"identifier": "privacy_link",
 					"type": "text",
 					"description": "privacy_link_description",
 					"label": "privacy_link_label",
-					"value": "https://codashop.com/"
+					"value": "https://coda.co/privacy-policy"
 				},
 				{
 					"identifier": "show_copyright",
 					"type": "checkbox",
 					"description": "show_copyright_description",
 					"label": "show_copyright_label",
-					"value": true
+					"value": false
 				},
 				{
 					"identifier": "copyright_text",

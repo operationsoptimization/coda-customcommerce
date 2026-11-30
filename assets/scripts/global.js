@@ -64,6 +64,32 @@ document.addEventListener("DOMContentLoaded", () => {
 		el.textContent = fill(el.dataset.label, el.dataset);
 	});
 
+	// SUPPORT HOURS: day and time settings, written in the page language by the browser (Intl).
+	// The dynamic content label places them: "Support Hours: {days}, {hours} (local time)".
+	// On any failure (bad time setting, unknown locale) the plain settings text stays.
+	const WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+	document.querySelectorAll(".hc-support-hours[data-label]").forEach((el) => {
+		try {
+			const { dayFrom, dayTo, timeFrom, timeTo } = el.dataset;
+			// 1 Jan 2024 is a Monday, so day N of the week is 1 + N; UTC keeps the times unshifted.
+			// A week that wraps (Saturday to Wednesday) moves the last day into the next week.
+			const from = WEEKDAYS.indexOf(dayFrom);
+			let to = WEEKDAYS.indexOf(dayTo);
+			if (from < 0 || to < 0) return;
+			if (to < from) to += 7;
+			const at = (day, time = "0:00") => {
+				const [, h, m] = /^\s*(\d{1,2})[:.](\d{2})\s*$/.exec(time);
+				return new Date(Date.UTC(2024, 0, 1 + day, h, m));
+			};
+			const days = new Intl.DateTimeFormat(currentLocale, { weekday: "long", timeZone: "UTC" });
+			const hours = new Intl.DateTimeFormat(currentLocale, { hour: "numeric", minute: "2-digit", timeZone: "UTC" });
+			el.textContent = fill(el.dataset.label, {
+				days: from === to ? days.format(at(from)) : days.formatRange(at(from), at(to)),
+				hours: hours.formatRange(at(0, timeFrom), at(0, timeTo)),
+			});
+		} catch {}
+	});
+
 	// SEARCH RESULTS: topic chips. Uses Zendesk's subfilters when rendered, else one chip per category.
 	const searchTopics = document.getElementById("hc-search-topics");
 	if (searchTopics) {
