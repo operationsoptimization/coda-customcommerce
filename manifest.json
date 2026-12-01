@@ -37,7 +37,7 @@
 				{
 					"identifier": "support_day_from",
 					"type": "list",
-					"description": "First support day of the week. Day names are translated automatically",
+					"description": "First support day of the week.",
 					"label": "Support hours: first day",
 					"options": [
 						{
@@ -111,7 +111,7 @@
 				{
 					"identifier": "support_time_from",
 					"type": "text",
-					"description": "Opening time in 24-hour HH:MM, e.g. 10:00. Shown in each visitor's language format",
+					"description": "Opening time in 24-hour HH:MM, e.g. 10:00.",
 					"label": "Support hours: opening time",
 					"value": "10:00"
 				},
